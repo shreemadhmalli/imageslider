@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animal & Nature Image Slider</title>
+  <!-- Link to external CSS stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background overlay providing a dark gradient and blur effect for aesthetics -->
+  <div class="background-overlay"></div>
+  
+  <!-- Main container for the image slider -->
+  <div class="slider-container">
+    <!-- Image element where current slide is displayed -->
+    <img id="slider-image" src="" alt="" />
+    
+    <!-- Buttons for navigating to Previous and Next images -->
+    <button id="prev-btn" aria-label="Previous slide">&#8678;</button>
+    <button id="next-btn" aria-label="Next slide">&#8680;</button>
+    
+    <!-- Text indicator showing current slide position -->
+    <div class="slider-indicator" id="slider-indicator"></div>
+  </div>
+  
+  <!-- External JavaScript file containing slider functionality -->
+  <script src="script.js"></script>
+</body>
+</html>

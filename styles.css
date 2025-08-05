@@ -1,0 +1,111 @@
+/* Body styling — sets font, fills viewport height, disables horizontal scroll */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background overlay with dark gradient and blur to enhance slider appearance */
+.background-overlay {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #485563 0%, #29323c 100%);
+  background-size: cover;
+  top: 0; left: 0;
+  z-index: 0;
+  filter: blur(2px) brightness(0.85);
+  transition: background 1s;
+}
+
+/* Container for the slider — centered, sized, with glass-like frosted effect */
+.slider-container {
+  position: relative;
+  width: 95vw;
+  max-width: 600px;
+  height: 380px;
+  margin: 48px auto;
+  background: rgba(255,255,255,0.10); /* translucent white */
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(44,62,80,0.2), 0 4px 8px rgba(44,62,80,0.10);
+  overflow: hidden; /* clips overflowing child elements */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px); /* creates frosted glass effect */
+  z-index: 1;
+}
+
+/* Image styling - takes full container size, object-fit covers, fade transition */
+#slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(.66,.23,.25,.95);
+  border-radius: 20px;
+  position: absolute;
+  left: 0; top: 0;
+}
+
+/* Show class makes image visible with fade-in */
+#slider-image.show {
+  opacity: 1;
+  position: relative;
+}
+
+/* Navigation buttons styling */
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(38, 50, 56, 0.78);
+  color: #fff;
+  border: none;
+  font-size: 2rem;
+  padding: 0.36em 0.6em;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 12px #2224, 0 1px 3px #0002;
+  z-index: 2;
+  transition: background 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+/* Button hover and focus effects for better UX */
+button:hover, button:focus {
+  background: #243140;
+  box-shadow: 0 2px 24px #29323c90, 0 2px 8px #0004;
+}
+
+/* Position Previous and Next buttons */
+#prev-btn { left: 18px; }
+#next-btn { right: 18px; }
+
+/* The text indicator showing current image number */
+.slider-indicator {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(38, 50, 56, 0.62);
+  color: #fff;
+  padding: 7px 24px;
+  border-radius: 18px;
+  font-size: 1.05em;
+  font-weight: 500;
+  letter-spacing: .04em;
+  z-index: 2;
+  box-shadow: 0 2px 6px #29323c40;
+  user-select: none;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 650px) {
+  .slider-container { height: 52vw; min-height: 210px; }
+  #slider-image { border-radius: 10px; }
+  .slider-indicator { font-size: .93em; padding: 6px 14px; }
+  button { font-size: 1.3rem; padding: 0.22em 0.4em; }
+}
